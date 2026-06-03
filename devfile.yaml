@@ -1,0 +1,35 @@
+schemaVersion: 2.2.2
+metadata:
+  name: google-adk-agent
+  version: 1.0.0
+  displayName: Google ADK Agent Workspace
+  description: Ready-to-code workspace for building agents with Google Agent Development Kit
+  tags:
+    - python
+    - google-adk
+    - a2a
+components:
+  - name: tooling
+    container:
+      image: quay.io/devfile/universal-developer-image:ubi8-latest
+      memoryLimit: 4Gi
+      memoryRequest: 1Gi
+      cpuLimit: '2'
+      cpuRequest: '0.5'
+      mountSources: true
+      env:
+        - name: PYTHONPATH
+          value: /projects/google-adk-agent
+commands:
+  - id: install-deps
+    exec:
+      label: Install Dependencies
+      component: tooling
+      commandLine: pip install google-adk python-dotenv
+      workingDir: /projects/google-adk-agent
+  - id: run-agent
+    exec:
+      label: Run Agent
+      component: tooling
+      commandLine: python main.py
+      workingDir: /projects/google-adk-agent
